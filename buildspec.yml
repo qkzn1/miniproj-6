@@ -23,9 +23,15 @@ phases:
 
   post_build:
     commands:
-      - echo "Build completed successfully"
+      - echo "Preparing deployment artifact"
+      - mkdir -p app web
+      - cp backend/build/libs/*.jar app/bookapp.jar
+      - cp -r dist/. web/
+      - echo "Deployment artifact prepared successfully"
 
 artifacts:
   files:
-    - backend/build/libs/*.jar
-    - dist/**/*
+    - app/**/*
+    - web/**/*
+    - appspec.yml
+    - scripts/**/*
