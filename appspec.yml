@@ -1,0 +1,29 @@
+version: 0.0
+os: linux
+
+# BuildArtifact 최상위 기준 경로
+files:
+  - source: app/bookapp.jar
+    destination: /opt/bookworm/app
+  - source: web
+    destination: /var/www/bookworm
+
+# 이전 배포가 아닌 파일이 대상 경로에 있어도 덮어쓰기 (첫 배포 "file already exists" 방지)
+file_exists_behavior: OVERWRITE
+
+hooks:
+  # 기존 앱 중지 (최초 배포 시에는 CodeDeploy가 이 단계를 건너뜀)
+  ApplicationStop:
+    - location: scripts/stop_application.sh
+      timeout: 60
+      runas: root
+  # 새 앱 시작 (systemd)
+  ApplicationStart:
+    - location: scripts/start_application.sh
+      timeout: 120
+      runas: root
+  # Spring Boot 직접 + Nginx 경유 API 응답 확인
+  ValidateService:
+    - location: scripts/validate_service.sh
+      timeout: 150
+      runas: root
