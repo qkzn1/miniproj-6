@@ -1,0 +1,37 @@
+
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      java: corretto17
+      nodejs: 22
+    commands:
+      - echo "Installing build dependencies"
+
+  pre_build:
+    commands:
+      - echo "Starting backend and frontend build"
+
+  build:
+    commands:
+      - echo "Building backend"
+      - cd backend && chmod +x gradlew && ./gradlew clean test bootJar && cd ..
+      - echo "Building frontend"
+      - npm ci
+      - npm run build
+
+  post_build:
+    commands:
+      - echo "Preparing deployment artifact"
+      - mkdir -p app web
+      - cp backend/build/libs/*.jar app/bookapp.jar
+      - cp -r dist/. web/
+      - echo "Deployment artifact prepared successfully"
+
+artifacts:
+  files:
+    - app/**/*
+    - web/**/*
+    - appspec.yml
+    - scripts/**/*
