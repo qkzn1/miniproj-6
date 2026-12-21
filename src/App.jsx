@@ -306,7 +306,7 @@ if (!response.ok) {
       <aside className="sidebar">
         <div className="brand">
           <span className="brand-icon">B</span>
-          <span>Bookworm</span>
+          <span>Bookworm v1.1.0</span>
         </div>
 
         <nav className="side-menu">
