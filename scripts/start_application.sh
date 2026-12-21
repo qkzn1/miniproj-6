@@ -25,7 +25,7 @@ After=network.target
 Type=simple
 WorkingDirectory=${APP_DIR}
 # t3.micro(메모리 1GB) 기준 힙 제한. 인스턴스 유형에 맞게 조정
-ExecStart=${JAVA_BIN} -Xms256m -Xmx512m -jar ${JAR_PATH} --server.port=8080
+ExecStart=${JAVA_BIN} -Xms256m -Xmx512m -jar ${JAR_PATH} --server.port=8080 --spring.profiles.active=prod
 SuccessExitStatus=143
 Restart=on-failure
 RestartSec=5
