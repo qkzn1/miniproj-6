@@ -200,6 +200,25 @@ button {
   color: white;
 }
 
+.server-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  margin: -25px 0 25px;
+  padding: 10px 12px;
+  border-radius: 4px;
+
+  background: var(--main-light);
+  color: var(--main-dark);
+  font-size: 12px;
+}
+
+.server-name strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
 .side-menu {
   display: flex;
   flex-direction: column;

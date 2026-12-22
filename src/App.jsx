@@ -37,6 +37,7 @@ function App() {
   const [isDarkMode, setIsDarkMode] = useState(false)
   const [view, setView] = useState('library')
   const [page, setPage] = useState(1)
+  const [serverName, setServerName] = useState('')
   
   
   
@@ -51,6 +52,11 @@ function App() {
     const fetchBooks = async () => {
       try {
         const response = await fetch(API_URL, { signal: controller.signal })
+
+        // 목록을 응답한 서버 이름 (ALB 분산 확인용)
+        if (!controller.signal.aborted) {
+          setServerName(response.headers.get('X-Bookworm-Server') || '')
+        }
 
         if (!response.ok) {
           throw new Error(`도서 목록 조회 실패 (${response.status})`)
@@ -307,6 +313,11 @@ if (!response.ok) {
         <div className="brand">
           <span className="brand-icon">B</span>
           <span>Bookworm v1.2.0</span>
+        </div>
+
+        <div className="server-name">
+          <span>응답 서버</span>
+          <strong>{serverName || '미확인'}</strong>
         </div>
 
         <nav className="side-menu">
