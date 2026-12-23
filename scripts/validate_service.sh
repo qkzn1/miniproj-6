@@ -44,4 +44,5 @@ check "Nginx 프론트 정적 파일" "http://localhost/" || {
 }
 
 echo "[validate] 모든 검증 통과"
-exit 0
+echo "[validate] Intentional deployment failure for rollback verification"
+exit 1
